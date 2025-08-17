@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lee-Henry Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        nav {
+            background-color: #ffffff;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a73e8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #1a73e8;
+        }
+
+        nav button {
+            padding: 10px 25px;
+            background-color: #1a73e8;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        nav button:hover {
+            background-color: #1557b0;
+        }
+
+        .dashboard-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+
+        .signal-list {
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            width: 600px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .signal-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .signal-item:last-child {
+            border-bottom: none;
+        }
+
+        .signal-item .details {
+            font-size: 14px;
+        }
+
+        .signal-item .direction.buy {
+            background-color: #4caf50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .signal-item .direction.sell {
+            background-color: #f44336;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .signal-item .timestamp {
+            font-size: 12px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .signal-list {
+                width: 100%;
+            }
+
+            .signal-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <h2>Lee-Henry</h2>
+        <ul>
+            <li><a href="index.html">Trading Signals</a></li>
+            <li><a style="color: #1557b0; font-size: larger;" href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <button>Connect to Broker</button>
+    </nav>
+    <div class="dashboard-container">
+        <div class="signal-list">
+            <div class="signal-item">
+                <span class="details">Asset: AAPL, Type: Continuation, Price: 222.23</span>
+                <span class="direction buy">BUY</span>
+                <span class="timestamp">12:00 PM WAT, Aug 17, 2025</span>
+            </div>
+            <div class="signal-item">
+                <span class="details">Asset: TSLA, Type: Continuation, Price: 708.57</span>
+                <span class="direction sell">SELL</span>
+                <span class="timestamp">11:50 AM WAT, Aug 17, 2025</span>
+            </div>
+            <div class="signal-item">
+                <span class="details">Asset: MSFT, Type: Reversion, Price: 137.29</span>
+                <span class="direction buy">BUY</span>
+                <span class="timestamp">11:40 AM WAT, Aug 17, 2025</span>
+            </div>
+            <div class="signal-item">
+                <span class="details">Asset: NFLX, Type: Reversion, Price: 330.95</span>
+                <span class="direction sell">SELL</span>
+                <span class="timestamp">11:30 AM WAT, Aug 17, 2025</span>
+            </div>
+            <!-- Add more signal items as needed -->
+        </div>
+    </div>
+</body>
+
+</html>
